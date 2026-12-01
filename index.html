@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herbtek SciFacts · Big science, made simple</title>
+<meta name="description" content="Short narrated 3D lessons on physics, space, biology and chemistry, made simple.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Herbtek SciFacts">
+<meta property="og:description" content="Big science, made simple. Narrated 3D science lessons with chapters and quizzes.">
+<meta property="og:image" content="https://herbtech-256.github.io/herbtek-scifacts/preview.jpg">
+<meta property="og:url" content="https://herbtech-256.github.io/herbtek-scifacts/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, curious, made for students
+   IDEA a planetarium programme: the show playing, its running order beside it
+   PICTURE the narrated lesson itself, large, with chapter frames you can jump to
+   COLOUR deep space ground, starlight ink, sun gold accent, earth blue support
+   TYPE Poppins (as in the video titles) + Inter
+   LAYOUT laptop: video 2/3 + chapter list 1/3; phone: title, video, chapters */
+:root{color-scheme:dark;--bg:#05070d;--panel:#0d121d;--line:#1d2636;--ink:#eef1f6;--soft:#a3adbf;--gold:#f2b84b;--blue:#5b9be0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 68% 9%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 42%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 33% 72%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 52% 34%,#fff4 50%,transparent 51%),radial-gradient(1.5px 1.5px at 7% 88%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 92% 80%,#fff5 50%,transparent 51%),radial-gradient(60% 50% at 85% 0%,#14264a66,transparent)}
+a{color:inherit}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+h3{font-size:18px;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:#05070de6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Poppins,sans-serif;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}.logo b{font-weight:800;letter-spacing:.01em}.logo em{font-style:normal;color:var(--gold)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--soft);font-weight:500}
+nav ul a:hover,nav ul a:focus-visible{color:var(--ink);background:var(--panel)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 32px;flex-wrap:wrap;margin-bottom:22px}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.tag{padding:5px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--soft);white-space:nowrap}
+.tag b{color:var(--gold);font-weight:600}
+.watch{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:start}
+.player{background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9}
+video{display:block;width:100%;height:100%;background:#000}
+.lead{color:var(--soft);max-width:68ch;margin:16px 0 0}
+.chap{background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;max-height:var(--ph,520px)}
+.chap h3{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.chap h3 span{font:500 14px Inter,sans-serif;color:var(--soft)}
+.chap ol{list-style:none;margin:0;padding:6px;overflow-y:auto;position:relative}
+.chap button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:8px;border-radius:10px;cursor:pointer;min-height:44px}
+.chap button:hover{background:#ffffff0d}
+.chap button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.chap button.on{background:#f2b84b1f}
+.chap img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}
+.chap .t{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chap .on .t{color:var(--gold)}
+.chap .n{font-weight:600;font-size:15px;line-height:1.3}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fact{background:var(--panel);padding:20px}
+.fact b{display:block;font:700 clamp(28px,3vw,36px)/1.1 Poppins,sans-serif;color:var(--gold);white-space:nowrap}
+.fact span{color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.q p{margin:0 0 12px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:500 15px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.opts button:hover{border-color:var(--soft)}
+.opts button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.opts button.right{border-color:#4fbf7a;background:#4fbf7a26}
+.opts button.wrong{border-color:#e0605a;background:#e0605a22}
+.fb{margin:10px 0 0;color:var(--soft);font-size:15px;min-height:1.5em}
+.score{color:var(--soft);margin:0 0 14px}
+.trans{color:var(--soft);font-size:15px;max-height:520px;overflow-y:auto;padding-right:8px}
+.trans p{margin:0 0 12px}
+.trans b{color:var(--ink);font-weight:600}
+.trans a{color:var(--gold);text-decoration:none;font-variant-numeric:tabular-nums;margin-right:6px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card div{padding:16px 18px 18px}
+.card p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.card a{text-decoration:none}
+.soon{border-style:dashed;justify-content:center;min-height:220px}
+.soon div{text-align:center}
+.orbit{width:84px;height:84px;margin:0 auto 10px;display:block}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.about p{color:var(--soft);margin:0 0 12px;max-width:62ch}
+.how{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.how li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.how b{color:var(--gold)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.watch{grid-template-columns:minmax(0,1fr)}.chap{max-height:420px}.two,.about{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orbit circle.m{animation:none}}
+.orbit circle.m{transform-origin:42px 42px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card.now{outline:2px solid var(--gold)}
+.card .badge{display:inline-block;margin-top:8px;font-size:13px;color:var(--gold);font-weight:600}
+.series{font-size:14px;color:var(--soft);margin:0 0 6px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#watch"><svg viewBox="0 0 120 120" aria-hidden="true">  <defs>    <radialGradient id="sunG" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#e79a2b"/></radialGradient>  </defs>  <g fill="none" stroke-linecap="round">    <path d="M30 14 C 46 26, 46 38, 30 50 S 14 74, 30 86 S 46 98, 30 108" stroke="#43c98a" stroke-width="3.4"/>    <path d="M30 14 C 14 26, 14 38, 30 50 S 46 74, 30 86 S 14 98, 30 108" stroke="#2f9e6c" stroke-width="3.4"/>    <g stroke="#8be0b6" stroke-width="2">      <line x1="22" y1="22" x2="38" y2="22"/><line x1="19" y1="32" x2="41" y2="32"/><line x1="22" y1="42" x2="38" y2="42"/>      <line x1="22" y1="58" x2="38" y2="58"/><line x1="19" y1="68" x2="41" y2="68"/><line x1="22" y1="78" x2="38" y2="78"/>      <line x1="22" y1="94" x2="38" y2="94"/><line x1="22" y1="102" x2="38" y2="102"/>    </g>  </g>  <ellipse cx="66" cy="62" rx="48" ry="19" fill="none" stroke="#5b9be0" stroke-width="3.2" transform="rotate(-24 66 62)"/>  <circle cx="66" cy="62" r="17" fill="url(#sunG)"/>  <circle cx="107" cy="40" r="5.2" fill="#eef1f6"/>  <g transform="translate(88 92)" stroke="#ff7a6b" stroke-width="2.6" fill="none" stroke-linejoin="round">    <polygon points="0,-12 10.4,-6 10.4,6 0,12 -10.4,6 -10.4,-6"/>    <circle r="4.6" stroke-width="2"/>    <line x1="10.4" y1="-6" x2="20" y2="-12"/>    <circle cx="22.5" cy="-13.5" r="3" fill="#ff7a6b" stroke="none"/>  </g>  <g transform="translate(70 18) rotate(35)">    <path d="M0 -11 C 8 -6, 8 6, 0 11 C -8 6, -8 -6, 0 -11 Z" fill="#7fd65a"/>    <line x1="0" y1="-9" x2="0" y2="13" stroke="#3f8f2c" stroke-width="1.6" stroke-linecap="round"/>  </g></svg><span><b>HERBTEK</b> <em>SciFacts</em></span></a>
+  <ul><li><a href="#watch">Watch</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#about">About</a></li></ul>
+</div></nav>
+
+<main>
+<section class="band" id="watch"><div class="wrap">
+  <div class="head">
+    <div><p class="series" id="ser">Astronomy</p><h1 id="ttl">Planets, day and night, and eclipses</h1></div>
+    <div class="meta"><span class="tag"><b id="len">3:19</b> narrated</span><span class="tag">Secondary school</span><span class="tag" id="cnt">Lesson 1 of 5</span></div>
+  </div>
+  <div class="watch">
+    <div>
+      <div class="player" id="pl"><video id="vid" controls playsinline preload="metadata"></video></div>
+      <p class="lead" id="lead"></p>
+    </div>
+    <aside class="chap" aria-label="Chapters"><h3>Chapters <span id="chn">12</span></h3><ol id="chl"></ol></aside>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="facts" id="facts"></div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap two">
+  <div>
+    <h2>Check what you learned</h2>
+    <p class="score" id="score"></p>
+    <div id="qs"></div>
+    <div class="opts"><button id="reset" type="button">Try again</button></div>
+  </div>
+  <div>
+    <h2>Read along</h2>
+    <p class="score">The full narration. Tap a time to play from there.</p>
+    <div class="trans" id="tr"></div>
+  </div>
+</div></section>
+
+<section class="band" id="lessons"><div class="wrap">
+  <h2>Lessons</h2>
+  <p class="score">Each lesson explains one science idea with narrated 3D animation. Pick one to watch.</p>
+  <div class="lib" id="lib"></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>About Herbtek SciFacts</h2>
+    <p>Short, cinematic animations that explain one science idea at a time, clearly enough for a secondary student and interesting enough for anyone.</p>
+    <p>Every lesson is animated in 3D, narrated, and split into chapters so you can rewatch exactly the part you need. Sizes and distances in space scenes are not to scale.</p>
+  </div>
+  <ul class="how">
+    <li><b>Watch</b> the narrated animation, start to finish or chapter by chapter.</li>
+    <li><b>Read along</b> with the full narration text.</li>
+    <li><b>Check</b> your understanding with a quick quiz.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap"><span>Herbtek SciFacts · Big science, made simple.</span><span>Animated in Blender · Narration by ElevenLabs and Microsoft neural voices · Music by ElevenLabs</span></div></footer>
+<script>
+{
+const LESSONS=[
+{id:"planets",t:"Planets, day and night, and eclipses",len:"3:24",d:"How the Sun, Earth and Moon move, why we have day and night, and what really happens during solar and lunar eclipses.",src:"media/planets.mp4",poster:"media/poster.jpg",th:i=>"media/t"+String(i+1).padStart(2,"0")+".jpg",ch:[
+ [0,"Introduction","How do the Sun, Earth and Moon move? Let's find out."],
+ [11,"The Solar System","This is our Solar System: the Sun, and everything that travels around it. Eight planets orbit the Sun, held in their paths by its gravity. Remember, the sizes and distances here are not to scale. Real space is far, far emptier."],
+ [33,"Inner and outer planets","The four inner planets, Mercury, Venus, Earth and Mars, are small and rocky. The four outer planets, Jupiter, Saturn, Uranus and Neptune, are giants made mostly of gas and ice."],
+ [48,"Rotation and revolution","Every planet moves in two ways at once. Rotation is spinning on its own axis. One spin of Earth takes twenty-four hours: one day. Revolution is travelling around the Sun. One full orbit of Earth takes three hundred and sixty-five and a quarter days: one year."],
+ [68,"Earth's tilted axis","Earth's axis is an imaginary line through the North and South Poles. It is tilted by about twenty-three and a half degrees, and this tilt is what gives us the seasons."],
+ [83,"Day and night","The Sun can only light the half of Earth that faces it. That half has day. The other half is in Earth's own shadow, and has night. Earth spins from west to east, so Kampala turns out of the shadow: that is sunrise. Later it turns away again: sunset, then night. One full turn takes twenty-four hours."],
+ [108,"The Moon","The Moon orbits Earth about once every twenty-seven point three days. It makes no light of its own. What we see is sunlight reflecting off its surface."],
+ [123,"Solar eclipse","A solar eclipse happens when the Moon passes directly between the Sun and Earth. The Moon blocks the sunlight, and its shadow falls on part of Earth. Inside the dark centre, the umbra, the eclipse is total. In the lighter penumbra, it is only partial."],
+ [143,"Totality and the corona","From the ground, the Moon slowly slides across the Sun. At totality, the sky goes dark, and the Sun's glowing outer atmosphere, the corona, appears. Never look at the Sun directly. Always use certified eclipse glasses."],
+ [158,"Lunar eclipse","In a lunar eclipse, Earth sits between the Sun and the Moon. The Moon moves into Earth's shadow and darkens. Earth's atmosphere bends red sunlight onto it, so it often glows red: a Blood Moon."],
+ [174.25,"Why not every month?","So why isn't there an eclipse every month? The Moon's orbit is tilted about five degrees to Earth's orbit, so the Moon usually passes just above or below the shadow. An eclipse only happens when the Moon crosses Earth's orbital plane exactly in line with the Sun."],
+ [194.25,"Summary","Rotation gives us day and night. Revolution gives us years. And shadows in space give us eclipses."]
+],
+facts:[["24 h","one rotation of Earth: a day"],["365¼ days","one orbit of the Sun: a year"],["23.5°","tilt of Earth's axis"],["27.3 days","one orbit of the Moon"],["5°","tilt of the Moon's orbit"]],
+quiz:[
+ ["What causes day and night?",["Earth orbiting the Sun","Earth spinning on its axis","The Moon blocking the Sun"],1,"Rotation: the half of Earth facing the Sun has day."],
+ ["During a solar eclipse, what is in the middle?",["The Moon","Earth","The Sun"],0,"The Moon passes between the Sun and Earth."],
+ ["Why does the Moon often look red in a lunar eclipse?",["It is very hot","Earth's atmosphere bends red sunlight onto it","It makes its own red light"],1,"Red light is bent through Earth's atmosphere into the shadow."],
+ ["Why is there not an eclipse every month?",["The Moon's orbit is tilted about 5°","The Moon is too small","The Sun is too far away"],0,"The Moon usually passes just above or below the shadow."]
+]},
+{id:"orbits",t:"What keeps the planets in orbit?",len:"1:10",d:"Gravity, motion and Newton's laws keep each planet on its own path. Einstein's curved space-time too.",src:"media/orbits/v.mp4",poster:"media/orbits/poster.jpg",th:i=>"media/orbits/t"+(i+1)+".jpg",ch:[[0.0, "Introduction", "Why don't the planets fall into the Sun, or fly off into space? Two things work together. The first is gravity."], [14.13, "Gravity", "Isaac Newton showed that every mass pulls on every other mass, and the pull gets weaker with distance. The Sun's huge mass pulls every planet towards it. The second is motion."], [26.66, "Motion: Newton's first law", "Newton's first law says a moving object keeps going in a straight line unless a force acts on it. Each planet moves sideways very fast, so instead of falling in, it keeps falling around the Sun. That curved path is an orbit."], [42.39, "Near is fast, far is slow", "Closer planets feel stronger gravity, so they must move faster: Mercury races, Neptune crawls."], [49.55, "Each planet's own lane", "The planets stay apart because they formed far apart, in separate rings of gas and dust, and each has kept its own lane for billions of years."], [58.84, "Einstein: curved space-time", "Later, Albert Einstein explained gravity in a new way: mass bends space and time, and planets follow the curve."]],facts:[["47 km/s", "Mercury's orbital speed"], ["5 km/s", "Neptune's orbital speed"], ["2", "things together: gravity + motion"]],quiz:[["What keeps a planet going around the Sun instead of falling in?", ["Its fast sideways motion, together with gravity", "The Sun pushes it away", "There is no gravity in space"], 0, "Gravity pulls it in while its sideways motion carries it around: it keeps falling around the Sun."], ["Which planet moves fastest in its orbit?", ["Neptune", "Jupiter", "Mercury"], 2, "Closer planets feel stronger gravity, so they must move faster."], ["How did Albert Einstein describe gravity?", ["Mass bends space and time", "Magnets in the Sun", "Wind from the Sun"], 0, "Planets follow the curve that mass makes in space-time."]]},
+{id:"time-zones",t:"Why do big countries have many time zones?",len:"1:00",d:"Earth turns 15\u00b0 every hour, so wide countries like Russia and the USA need several clocks.",src:"media/time-zones/v.mp4",poster:"media/time-zones/poster.jpg",th:i=>"media/time-zones/t"+(i+1)+".jpg",ch:[[0.0, "Introduction", "Why does a big country like the United States or Russia have several time zones?"], [11.33, "15 degrees every hour", "Earth turns once every twenty-four hours, so the Sun appears to move across the sky by fifteen degrees every hour. When it is noon in one place, places farther west are still in the morning, and places farther east are already in the afternoon."], [27.09, "Time zones", "To keep clocks matched to the Sun, the world is divided into time zones, each roughly fifteen degrees wide and one hour apart. A small country like Uganda fits inside one zone."], [39.1, "Russia", "But Russia stretches almost halfway around the world, so it uses eleven time zones."], [45.06, "United States", "The mainland United States uses four, and with Alaska and Hawaii, six."], [50.16, "Moscow and Kamchatka", "When it is eight in the morning in Moscow, it is already five in the afternoon in Kamchatka, in Russia's far east."]],facts:[["15°", "Earth turns per hour"], ["11", "time zones in Russia"], ["6", "US zones (4 on the mainland)"]],quiz:[["How many degrees does Earth turn in one hour?", ["24°", "15°", "360°"], 1, "360° in 24 hours is 15° per hour."], ["When it is 08:00 in Moscow, what time is it in Kamchatka?", ["17:00", "05:00", "08:00"], 0, "Kamchatka is 9 hours ahead of Moscow."], ["Why does Uganda need only one time zone?", ["It is near the equator", "It is narrow from west to east", "It has no mountains"], 1, "A country fits in one zone if it is not very wide from west to east."]]},
+{id:"time-zones-2",t:"How do time zones really work?",len:"1:36",d:"Why one hour is worth exactly 15°: longitude, Earth's spin, noon moving east to west, and examples from Kampala, London and Russia.",src:"media/time-zones-2/v.mp4",poster:"media/time-zones-2/poster.jpg",th:i=>"media/time-zones-2/t"+(i+1)+".jpg",ch:[[0.0, "Introduction", "Why is one hour of time worth fifteen degrees? Let's work it out."], [12.34, "360° of longitude", "Going all the way around the Earth, from west to east, is three hundred and sixty degrees of longitude. Longitude lines run from the North Pole to the South Pole, and zero degrees passes through Greenwich, in London."], [27.25, "360 ÷ 24 = 15", "The Earth spins once every twenty-four hours, so in one hour it turns three hundred and sixty divided by twenty-four: fifteen degrees."], [36.58, "Noon, east and west", "As it turns, the Sun seems to cross the sky by fifteen degrees every hour. So when it is noon in one place, a place fifteen degrees farther east had its noon an hour earlier, and its clocks are one hour ahead. A place fifteen degrees farther west is one hour behind."], [56.27, "24 time zones", "That is why the world is split into twenty-four time zones, each about fifteen degrees wide. Twenty-four times fifteen is three hundred and sixty."], [67.13, "Kampala, London and Russia", "Kampala sits near thirty-three degrees east and uses East Africa Time, three hours ahead of London. Russia is so wide, more than one hundred and sixty degrees, that it needs eleven time zones."], [81.72, "The simple rule", "Real borders bend the zones, so that a whole country or region can share one clock. But the rule underneath is simple: fifteen degrees, one hour."]],facts:[["360°", "all the way around the Earth"], ["24 h", "one full spin"], ["15°", "Earth turns per hour"], ["UTC+3", "Kampala, East Africa Time"]],quiz:[["Why is one hour worth 15°?", ["360° ÷ 24 hours = 15°", "The Sun moves 15 km per hour", "There are 15 time zones"], 0, "The Earth turns 360° in 24 hours."], ["A place 15° east of you is…", ["1 hour behind", "1 hour ahead", "the same time"], 1, "It reached noon an hour earlier, so its clocks are ahead."], ["When it is 09:00 in London, what time is it in Kampala?", ["06:00", "09:00", "12:00"], 2, "Kampala uses East Africa Time, 3 hours ahead of London."]]},
+{id:"moon-weight",t:"Why do you feel so light on the Moon?",len:"1:05",d:"Mass stays the same but weight drops to one sixth. Plus how astronauts cope with low gravity.",src:"media/moon-weight/v.mp4",poster:"media/moon-weight/poster.jpg",th:i=>"media/moon-weight/t"+(i+1)+".jpg",ch:[[0.0, "Introduction", "Why does an astronaut on the Moon feel so light? Weight is the force of gravity pulling on your mass."], [12.88, "The Moon's weak gravity", "The Moon has about one eightieth of Earth's mass, so its surface gravity is only about one sixth of Earth's. Your mass stays the same, but your weight drops."], [23.55, "Weight = mass × g", "Newton's second law tells us that weight equals mass times gravitational field strength. A sixty-kilogram student weighs about six hundred newtons on Earth, but only about one hundred newtons on the Moon."], [36.28, "Problems of low gravity", "That is why astronauts bounce and leap. But low gravity causes problems: walking and balance are hard, and over time muscles and bones grow weaker. The solutions?"], [47.92, "Solutions", "Heavy spacesuits and life-support backpacks add weight. Astronauts learn a safe bunny hop, and exercise every day, strapped to machines with bungee cords."], [57.94, "Artificial gravity", "Future Moon bases may even spin to create artificial gravity."]],facts:[["1/6", "Moon gravity compared with Earth"], ["1/80", "Moon mass compared with Earth"], ["100 N", "weight of a 60 kg student on the Moon"]],quiz:[["On the Moon, what changes: your mass or your weight?", ["Your mass", "Your weight", "Both"], 1, "Mass is the amount of matter and stays the same; weight is the pull of gravity."], ["About how much does a 60 kg student weigh on the Moon?", ["600 N", "60 N", "100 N"], 2, "60 kg × 1.6 N/kg ≈ 100 N."], ["Which of these helps astronauts in low gravity?", ["Daily exercise", "Sleeping more", "Eating less"], 0, "Exercise keeps muscles and bones strong."]]},
+{id:"sun-moon",t:"Why is the Sun hot and the Moon cold?",len:"1:10",d:"Nuclear fusion, E = mc\u00b2 and why a rock with no air swings from hot to freezing.",src:"media/sun-moon/v.mp4",poster:"media/sun-moon/poster.jpg",th:i=>"media/sun-moon/t"+(i+1)+".jpg",ch:[[0.0, "Introduction", "Why is the Sun so hot, while the Moon is cold? The answer is inside atoms."], [12.43, "Inside the Sun", "The Sun is a giant ball of hydrogen gas. Its own gravity squeezes the core to about fifteen million degrees Celsius."], [21.39, "Nuclear fusion", "There, hydrogen nuclei crash together so hard that they fuse, making helium. This is nuclear fusion. A helium nucleus has slightly less mass than the four hydrogen nuclei that made it."], [34.58, "E = mc²", "The missing mass becomes energy, as Albert Einstein's equation E equals m c squared shows. Because c, the speed of light, is huge, a tiny mass makes enormous energy."], [46.59, "4 million tonnes a second", "Every second, the Sun turns about four million tonnes of matter into light and heat."], [52.42, "Why the Moon is cold", "The Moon is too small for fusion. It is cold rock with no light of its own, warmed only by sunlight: over one hundred degrees by day, and about minus one hundred and seventy at night, because it has no air to hold the heat."]],facts:[["15 million °C", "temperature of the Sun's core"], ["4 million t", "of mass turned to energy each second"], ["−170 °C", "the Moon at night"]],quiz:[["What powers the Sun?", ["Burning coal", "Nuclear fusion", "Reflected light"], 1, "Hydrogen nuclei fuse into helium in the core."], ["In E = mc², what is c?", ["The speed of light", "The Sun's temperature", "Carbon"], 0, "c is the speed of light, about 300,000 km/s."], ["Why is the Moon's night so cold?", ["It is far from Earth", "It has no air to hold the heat", "It is made of ice"], 1, "With no atmosphere, heat escapes quickly into space."]]},
+{id:"satellites",t:"How do satellites work?",len:"1:20",d:"Why a satellite keeps falling around Earth, how it gets power and talks to us, and how GPS finds you anywhere from Kampala to Sydney.",src:"media/satellites/v.mp4",poster:"media/satellites/poster.jpg",th:i=>"media/satellites/t"+(i+1)+".jpg",ch:[[0.0, "Launch", "How do satellites stay up in space, and what do they do? A rocket launches a satellite to about twenty-eight thousand kilometres per hour."], [16.5, "Falling around Earth", "At that speed, it falls towards Earth, but Earth's surface curves away just as fast, so it keeps falling around the planet. That is an orbit."], [27.92, "90 minutes around the world", "Low satellites, like the International Space Station, circle Earth about every ninety minutes. In one day, they pass over cities from Nairobi to New York to Tokyo."], [39.5, "Power and radio", "Satellites get their power from solar panels, and talk to Earth using radio waves, sent between dish antennas and ground stations."], [48.35, "Geostationary orbit", "Different jobs need different orbits. Weather and TV satellites sit about thirty-six thousand kilometres above the equator, where one orbit takes one day, so they stay above the same spot, beaming TV across Africa and Europe."], [63.65, "GPS", "GPS uses about thirty satellites. Whether you are in Kampala, London or Sydney, your phone measures how long their signals take to arrive, and works out exactly where you are."]],facts:[["28,000 km/h", "speed of a low satellite"], ["90 min", "one orbit of the ISS"], ["36,000 km", "height of geostationary satellites"], ["≈ 30", "GPS satellites"]],quiz:[["Why doesn't a satellite fall down to Earth?", ["There is no gravity in space", "It moves sideways so fast that Earth curves away as it falls", "Its engines keep pushing it up"], 1, "It is always falling, but it moves sideways fast enough to keep missing Earth."], ["Why do TV satellites stay above the same spot?", ["One orbit at 36,000 km takes exactly one day", "They are tied to the ground", "They don't move at all"], 0, "They circle at the same rate Earth spins."], ["How does your phone use GPS?", ["It measures how long satellite signals take to arrive", "It takes photos of the ground", "It asks the nearest mast"], 0, "Signal travel times from several satellites give your exact position."]]},
+{id:"sun-in-space",t:"What holds the Sun in space?",len:"1:09",d:"Nothing holds it up: the Sun is falling around the centre of the Milky Way at 230 km/s.",src:"media/sun-in-space/v.mp4",poster:"media/sun-in-space/poster.jpg",th:i=>"media/sun-in-space/t"+(i+1)+".jpg",ch:[[0.0, "Nothing holds it up", "What holds the Sun in space? Nothing holds it up, because in space there is no up or down, only gravity, pulling everything towards everything else."], [17.3, "The Milky Way", "And the Sun is moving. It is one of hundreds of billions of stars in our galaxy, the Milky Way."], [26.2, "Pulled to the centre", "Their gravity, together with gas, dark matter and a giant black hole at the centre, pulls the Sun inwards."], [34.25, "Falling around the galaxy", "But the Sun is racing sideways at about two hundred and thirty kilometres per second, so it keeps falling around the centre, just as the planets fall around the Sun. One lap takes about two hundred and thirty million years. The last time the Sun was here, the first dinosaurs were appearing."], [56.4, "The Sun wobbles", "Even the Sun wobbles, tugged by Jupiter."], [60.16, "Heading for Andromeda", "And the whole Milky Way is moving too, heading towards our neighbour, the Andromeda galaxy."]],facts:[["230 km/s", "the Sun's speed around the galaxy"], ["230 million years", "one lap of the Milky Way"], ["100s of billions", "stars in our galaxy"]],quiz:[["What keeps the Sun in its path?", ["A giant rope of gas", "Gravity from the galaxy plus its fast sideways motion", "Nothing, it is standing still"], 1, "Like a planet around the Sun, the Sun falls around the galaxy's centre."], ["How long does one lap of the Milky Way take?", ["One year", "230 million years", "4.6 billion years"], 1, "The last time the Sun was here, the first dinosaurs were appearing."], ["What makes the Sun wobble?", ["Jupiter's gravity", "Solar wind", "The Moon"], 0, "Jupiter is heavy enough to tug the Sun slightly."]]},
+{id:"blue-sky",t:"How far is the sky, and why is it blue?",len:"1:29",d:"Clouds, the Moon and the Sun look close together but are very far apart. Plus Rayleigh scattering, and why sunsets are red.",src:"media/blue-sky/v.mp4",poster:"media/blue-sky/poster.jpg",th:i=>"media/blue-sky/t"+(i+1)+".jpg",ch:[[0.0, "Introduction", "From the ground, clouds, the Moon and the Sun all seem to sit together in the sky. But their distances are very different."], [16.54, "How far away?", "Most clouds float between about one and twelve kilometres up. The Moon is about three hundred and eighty-four thousand kilometres away. The Sun is about one hundred and fifty million kilometres away, almost four hundred times farther than the Moon."], [33.74, "A lucky coincidence", "By coincidence, the Sun is also about four hundred times wider, so both look about the same size."], [41.1, "White light is all colours", "So why is the sky blue? Sunlight looks white, but it is a mix of all colours, each a wave with a different wavelength."], [51.6, "Rayleigh scattering", "Air is mostly nitrogen and oxygen molecules, far smaller than these waves. They scatter short blue waves much more than long red ones. This is called Rayleigh scattering."], [64.76, "Why blue, not violet?", "Blue light bounces all over the sky and reaches our eyes from every direction. Violet scatters even more, but sunlight has less violet, and the colour-sensing cells in our eyes respond much more to blue."], [78.87, "Red sunsets", "At sunset, light crosses much more air, the blue is scattered away, and reds and oranges remain."]],facts:[["1–12 km", "height of most clouds"], ["384,000 km", "distance to the Moon"], ["150 million km", "distance to the Sun"], ["400×", "the Sun is farther and wider than the Moon"]],quiz:[["Which is farthest from you?", ["The clouds", "The Moon", "The Sun"], 2, "About 150 million km, almost 400 times farther than the Moon."], ["Why is the sky blue?", ["Air molecules scatter short blue waves much more than red", "The sea reflects onto it", "Oxygen is blue"], 0, "This is Rayleigh scattering."], ["Why are sunsets red?", ["The Sun cools down", "Light crosses more air, so blue is scattered away", "Clouds are red"], 1, "Reds and oranges are left over."]]},
+{id:"rainbow",s:"Physics of light",t:"How does a rainbow form?",len:"1:35",d:"Refraction, Newton's prism, the 42° angle, why it's an arc, and the double rainbow, with a little chemistry and biology.",src:"media/rainbow/v.mp4",poster:"media/rainbow/poster.jpg",th:i=>"media/rainbow/t"+(i+1)+".jpg",ch:[[0.0, "A rainbow after rain", "After an afternoon shower, with the Sun behind you, a rainbow can stretch across the sky. It is made by millions of raindrops, each acting like a tiny glass prism."], [18.9, "Newton's prism, 1666", "In 1666, Isaac Newton used a prism to show that white sunlight is a mix of all the colours."], [26.95, "Refraction and electrons", "When light enters water, it slows down by about a quarter and bends. This is called refraction. Chemistry explains the slowing: light shakes the electrons in each water molecule, and they pass the wave on a little late."], [43.05, "Inside a raindrop", "Violet light bends the most and red the least, so the colours spread apart. Inside the drop, light reflects off the back, then bends again on the way out. Red leaves at about forty-two degrees, violet at about forty."], [60.63, "Why it is an arc", "So each drop sends just one colour to your eye, and drops at forty-two degrees form a circle of red. The ground hides the lower half, so we see an arc. From an aeroplane, it can be a full circle."], [76.9, "Your eyes and double rainbows", "Your eye finishes the job: three types of cone cells turn the light into the colours you see. And when light reflects twice inside the drops, a fainter second rainbow appears, with its colours reversed."]],facts:[["42°", "red light leaves the drop"], ["40°", "violet light leaves the drop"], ["225,000 km/s", "speed of light in water"], ["3", "kinds of cone cells in your eye"]],quiz:[["Where must the Sun be for you to see a rainbow?", ["In front of you", "Behind you", "Directly overhead"], 1, "Rainbows appear opposite the Sun."], ["Which colour bends the most in a raindrop?", ["Red", "Green", "Violet"], 2, "Violet bends most, red least, so the colours spread apart."], ["Why is a rainbow usually an arc, not a circle?", ["The ground hides the lower half", "Raindrops are curved", "Clouds block it"], 0, "From an aeroplane you can see the full circle."], ["In a second rainbow, the colours are…", ["The same", "Reversed", "All white"], 1, "Light reflects twice inside the drops."]]},
+{id:"space-junk",t:"What if satellites crash into each other?",len:"1:48",d:"Orbital speeds, kinetic energy, the 2009 Iridium–Kosmos crash, Kessler syndrome, and what it would mean for life on Earth.",src:"media/space-junk/v.mp4",poster:"media/space-junk/poster.jpg",th:i=>"media/space-junk/t"+(i+1)+".jpg",ch:[[0.0, "A crowded sky", "More than eleven thousand working satellites now circle the Earth, along with tens of thousands of tracked pieces of space junk. So what happens if two of them collide?"], [18.5, "Speed and energy", "In low orbit, objects race at about seven point eight kilometres per second, roughly ten times faster than a rifle bullet. Kinetic energy grows with the square of speed, so even a one centimetre fragment can strike with the energy of an exploding hand grenade."], [37.4, "The 2009 crash", "In 2009, the American satellite Iridium 33 and the dead Russian satellite Kosmos 2251 crashed at almost twelve kilometres per second. Both were shattered into more than two thousand tracked fragments."], [51.86, "Kessler syndrome", "Each fragment can hit another satellite and make even more debris. This chain reaction is called Kessler syndrome. If it runs out of control, some orbits could become too dangerous to use for many years."], [65.6, "What we would lose", "Down on Earth, we would feel it: GPS maps, weather forecasts, satellite internet and TV, and even the timing of bank payments depend on satellites. Most falling debris burns up in the atmosphere, so the chance of being hit is tiny."], [82.9, "Ozone and the clean-up", "But burning satellites leave chemistry behind: their aluminium reacts with oxygen to form aluminium oxide. These tiny particles may speed up ozone loss, and the ozone layer shields living things from harmful ultraviolet rays. That is why engineers now steer old satellites down safely, and are building spacecraft to capture space junk."]],facts:[["7.8 km/s", "speed in low orbit"], ["11.7 km/s", "crash speed in 2009"], ["2,000+", "tracked fragments from that crash"], ["½mv²", "kinetic energy"]],quiz:[["Why is even a 1 cm fragment dangerous?", ["Kinetic energy grows with the square of speed", "It is radioactive", "It is magnetic"], 0, "At orbital speed it hits like an exploding hand grenade."], ["What is Kessler syndrome?", ["A chain reaction of collisions making more debris", "A disease astronauts get", "A type of orbit"], 0, "Each crash creates debris that causes more crashes."], ["What forms when satellites burn up?", ["Aluminium oxide", "Pure gold", "Water"], 0, "4 Al + 3 O₂ → 2 Al₂O₃, which may speed up ozone loss."]]}
+];
+const NEXT="Why do we have seasons?";
+const $=id=>document.getElementById(id);
+const mmss=s=>{s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const vid=$("vid"),chl=$("chl"),tr=$("tr"),qs=$("qs"),score=$("score");
+let L=LESSONS[0],btns=[],cur=-1,ans={};
+const seek=t=>{vid.currentTime=t;const p=vid.play();if(p&&p.catch)p.catch(()=>{});};
+const drawQ=()=>{qs.innerHTML=L.quiz.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${o}</button>`).join("")}</div><p class="fb" id="fb${i}"></p></div>`).join("");ans={};score.textContent=`Answer all ${L.quiz.length} questions.`;};
+const drawLib=()=>{$("lib").innerHTML=LESSONS.map(l=>`<article class="card${l===L?" now":""}"><a href="#${l.id}"><img src="${l.poster}" alt="" loading="lazy"><div><h3>${l.t}</h3><p>${l.d} · ${l.len}</p>${l===L?'<span class="badge">Now playing</span>':""}</div></a></article>`).join("")+`<article class="card soon"><div><svg class="orbit" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="30" fill="none" stroke="#1d2636" stroke-width="2" stroke-dasharray="4 6"/><circle cx="42" cy="42" r="9" fill="#f2b84b"/><circle class="m" cx="72" cy="42" r="5" fill="#5b9be0"/></svg><h3>Coming next</h3><p>${NEXT}</p></div></article>`;};
+const load=l=>{L=l;cur=-1;
+ const n=LESSONS.indexOf(l);
+ $("ttl").textContent=l.t;$("ser").textContent=l.s||"Astronomy";$("len").textContent=l.len;$("lead").textContent=l.d+" Pick any chapter to jump straight to it.";$("cnt").textContent=`Lesson ${n+1} of ${LESSONS.length}`;$("chn").textContent=l.ch.length;
+ vid.pause();vid.setAttribute("poster",l.poster);vid.src=l.src;vid.load();
+ chl.innerHTML=l.ch.map((c,i)=>`<li><button type="button" data-i="${i}"><img src="${l.th(i)}" alt="" loading="lazy"><span><span class="t">${mmss(c[0])}</span><br><span class="n">${c[1]}</span></span></button></li>`).join("");
+ btns=[...chl.querySelectorAll("button")];chl.scrollTop=0;
+ $("facts").innerHTML=l.facts.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
+ tr.innerHTML=l.ch.map(c=>`<p><a href="#watch" data-t="${c[0]}">${mmss(c[0])}</a><b>${c[1]}.</b> ${c[2]}</p>`).join("");
+ drawQ();drawLib();};
+chl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)seek(L.ch[+b.dataset.i][0]);});
+tr.addEventListener("click",e=>{const a=e.target.closest("a[data-t]");if(a)seek(+a.dataset.t);});
+vid.addEventListener("timeupdate",()=>{let i=0;for(let k=0;k<L.ch.length;k++)if(vid.currentTime>=L.ch[k][0]-0.05)i=k;if(i!==cur&&btns[i]){if(cur>=0&&btns[cur])btns[cur].classList.remove("on");btns[i].classList.add("on");cur=i;const b=btns[i],o=chl;if(b.offsetTop<o.scrollTop||b.offsetTop+b.offsetHeight>o.scrollTop+o.clientHeight)o.scrollTo({top:b.offsetTop-8,behavior:"smooth"});}});
+const pl=$("pl");
+const fit=()=>{document.querySelector(".chap").style.setProperty("--ph",window.innerWidth>900?pl.offsetHeight+"px":"420px")};
+const ro=new ResizeObserver(fit);ro.observe(pl);
+qs.addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;const i=+b.dataset.q,j=+b.dataset.o;if(i in ans)return;const q=L.quiz[i];ans[i]=j===q[2];const row=b.parentElement.children;row[q[2]].classList.add("right");if(j!==q[2])b.classList.add("wrong");$("fb"+i).textContent=(j===q[2]?"Correct. ":"Not quite. ")+q[3];const n=Object.keys(ans).length,c=Object.values(ans).filter(Boolean).length;score.textContent=n<L.quiz.length?`${c} of ${n} correct so far.`:`You got ${c} of ${L.quiz.length}. ${c===L.quiz.length?"Excellent!":"Rewatch the chapters and try again."}`;});
+$("reset").addEventListener("click",drawQ);
+const route=()=>{const id=location.hash.slice(1);const l=LESSONS.find(x=>x.id===id);if(l){if(l!==L)load(l);$("watch").scrollIntoView();}};
+window.addEventListener("hashchange",route);
+const start=LESSONS.find(x=>x.id===location.hash.slice(1));
+load(start||LESSONS[0]);if(start)$("watch").scrollIntoView();
+}
+</script>
+</body>
+</html>
