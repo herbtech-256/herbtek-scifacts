@@ -22,6 +22,7 @@ Or tap a title to play that video on its own. Lessons are sorted by topic:
 ### 🌍 Earth & Time
 - [Why do big countries have many time zones?](https://herbtech-256.github.io/herbtek-scifacts/media/time-zones/v.mp4)
 - [Why is one hour equal to 15°?](https://herbtech-256.github.io/herbtek-scifacts/media/time-zones-2/v.mp4)
+- [Why do clocks change in spring and autumn?](https://herbtech-256.github.io/herbtek-scifacts/media/clocks/v.mp4)
 
 ### 🌈 Light & Colour
 - [How far is the sky, and why is it blue?](https://herbtech-256.github.io/herbtek-scifacts/media/blue-sky/v.mp4)
