@@ -10,18 +10,25 @@ Short narrated 3D animations that explain one science idea at a time, with chapt
 
 **[Open the Herbtek SciFacts website](https://herbtech-256.github.io/herbtek-scifacts/)** to watch every lesson with chapters, facts and quizzes.
 
-Or tap a title to play that video on its own:
+Or tap a title to play that video on its own. Lessons are sorted by topic:
 
-- [Planets, day and night, and eclipses](https://herbtech-256.github.io/herbtek-scifacts/media/planets.mp4)
+### 🌞 Sun, Moon & Planets
+- [How do day, night and eclipses happen?](https://herbtech-256.github.io/herbtek-scifacts/media/planets.mp4)
 - [What keeps the planets in orbit?](https://herbtech-256.github.io/herbtek-scifacts/media/orbits/v.mp4)
-- [Why do big countries have many time zones?](https://herbtech-256.github.io/herbtek-scifacts/media/time-zones/v.mp4)
-- [How do time zones really work?](https://herbtech-256.github.io/herbtek-scifacts/media/time-zones-2/v.mp4)
-- [Why do you feel so light on the Moon?](https://herbtech-256.github.io/herbtek-scifacts/media/moon-weight/v.mp4)
-- [Why is the Sun hot and the Moon cold?](https://herbtech-256.github.io/herbtek-scifacts/media/sun-moon/v.mp4)
-- [How do satellites work?](https://herbtech-256.github.io/herbtek-scifacts/media/satellites/v.mp4)
 - [What holds the Sun in space?](https://herbtech-256.github.io/herbtek-scifacts/media/sun-in-space/v.mp4)
+- [Why is the Sun hot and the Moon cold?](https://herbtech-256.github.io/herbtek-scifacts/media/sun-moon/v.mp4)
+- [Why do you feel so light on the Moon?](https://herbtech-256.github.io/herbtek-scifacts/media/moon-weight/v.mp4)
+
+### 🌍 Earth & Time
+- [Why do big countries have many time zones?](https://herbtech-256.github.io/herbtek-scifacts/media/time-zones/v.mp4)
+- [Why is one hour equal to 15°?](https://herbtech-256.github.io/herbtek-scifacts/media/time-zones-2/v.mp4)
+
+### 🌈 Light & Colour
 - [How far is the sky, and why is it blue?](https://herbtech-256.github.io/herbtek-scifacts/media/blue-sky/v.mp4)
 - [How does a rainbow form?](https://herbtech-256.github.io/herbtek-scifacts/media/rainbow/v.mp4)
+
+### 🛰️ Satellites & Space
+- [How do satellites work?](https://herbtech-256.github.io/herbtek-scifacts/media/satellites/v.mp4)
 - [What if satellites crash into each other?](https://herbtech-256.github.io/herbtek-scifacts/media/space-junk/v.mp4)
 
 ## Files
