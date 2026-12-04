@@ -35,6 +35,10 @@ Or tap a title to play that video on its own. Lessons are sorted by topic:
 ### ⚡ Electricity & Safety
 - [What happens in an electric shock?](https://herbtech-256.github.io/herbtek-scifacts/media/electric-shock/v.mp4)
 
+### 📱 Everyday Technology
+- [How does a walkie-talkie work?](https://herbtech-256.github.io/herbtek-scifacts/media/walkie-talkie/v.mp4)
+- [How does a touchscreen know where you touch?](https://herbtech-256.github.io/herbtek-scifacts/media/touchscreen/v.mp4)
+
 ### 🛰️ Satellites & Space
 - [How do satellites work?](https://herbtech-256.github.io/herbtek-scifacts/media/satellites/v.mp4)
 - [What if satellites crash into each other?](https://herbtech-256.github.io/herbtek-scifacts/media/space-junk/v.mp4)
