@@ -38,6 +38,7 @@ Or tap a title to play that video on its own. Lessons are sorted by topic:
 ### 📱 Everyday Technology
 - [How does a walkie-talkie work?](https://herbtech-256.github.io/herbtek-scifacts/media/walkie-talkie/v.mp4)
 - [How does a touchscreen know where you touch?](https://herbtech-256.github.io/herbtek-scifacts/media/touchscreen/v.mp4)
+- [How does a microwave heat your food?](https://herbtech-256.github.io/herbtek-scifacts/media/microwave/v.mp4)
 
 ### 🛰️ Satellites & Space
 - [How do satellites work?](https://herbtech-256.github.io/herbtek-scifacts/media/satellites/v.mp4)
