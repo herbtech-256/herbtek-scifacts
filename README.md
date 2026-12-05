@@ -40,6 +40,7 @@ Or tap a title to play that video on its own. Lessons are sorted by topic:
 - [Walkie-talkies part 2: who hears the manager?](https://herbtech-256.github.io/herbtek-scifacts/media/walkie-talkie-2/v.mp4)
 - [How does a touchscreen know where you touch?](https://herbtech-256.github.io/herbtek-scifacts/media/touchscreen/v.mp4)
 - [How does a microwave heat your food?](https://herbtech-256.github.io/herbtek-scifacts/media/microwave/v.mp4)
+- [How does an air conditioner cool and heat?](https://herbtech-256.github.io/herbtek-scifacts/media/aircon/v.mp4)
 
 ### 🛰️ Satellites & Space
 - [How do satellites work?](https://herbtech-256.github.io/herbtek-scifacts/media/satellites/v.mp4)
